@@ -1,0 +1,24 @@
+SOAL 2 - MENEMUKAN DAN MEMPERBAIKI KESALAHAN
+
+A. Empat masalah dalam kode
+1. stdin.readLineSync() langsung diberikan ke variabel int. Akibat: kesalahan tipe saat kompilasi karena hasilnya String?.
+2. Perulangan menggunakan i <= nilai.length. Akibat: indeks terakhir di luar batas List dan dapat mengakibatkan RangeError.
+3. total dideklarasikan di dalam perulangan. Akibat: total direset setiap iterasi dan tidak tersedia di luar blok; kode tidak lolos kompilasi ketika total digunakan dalam print.
+4. Belum ada penghitung jumlah mahasiswa lulus. Akibat: tujuan program tidak terpenuhi.
+
+B. Arah perbaikan
+- Baca banyak data dengan int.tryParse dan periksa bahwa nilainya positif.
+- Saat membaca nilai, periksa agar input angka valid.
+- Letakkan double total = 0 sebelum perulangan.
+- Gunakan indeks i < nilai.length, bukan <=.
+- Tambahkan variabel jumlahLulus dan tingkat kelulusan yang disebutkan sebagai asumsi karena soal belum menetapkan ambang kelulusan.
+- Hitung rata-rata dari total / banyak data setelah perulangan.
+
+Pola yang bisa digunakan:
+  int? jumlah = int.tryParse(stdin.readLineSync() ?? '');
+  double total = 0;
+  for (int i = 0; i < nilai.length; i++) {
+    total += nilai[i];
+  }
+
+Susun sendiri versi kode akhir dan penjelasan akibat setiap kesalahan sesuai ketentuan ujian mandiri.

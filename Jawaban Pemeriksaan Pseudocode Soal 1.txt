@@ -1,0 +1,57 @@
+PEMERIKSAAN PSEUDOCODE SOAL 1
+Program Penghitung Total Belanja Kantin Kampus
+
+BAGIAN YANG SUDAH BENAR
+1. Total belanja dihitung dari harga x jumlah setiap barang.
+2. Diskon 10% diberikan jika total belanja minimal Rp50.000.
+3. Potongan mahasiswa Rp2.000 diperiksa setelah diskon 10%.
+4. Potongan mahasiswa hanya berlaku jika total setelah diskon lebih dari Rp20.000.
+
+BAGIAN YANG PERLU DILENGKAPI
+- Deklarasi variabel.
+- Perulangan untuk membaca beberapa barang.
+- Validasi harga dan jumlah barang.
+- Perhitungan subtotal setiap barang.
+- Penampilan hasil pembayaran.
+
+KERANGKA PSEUDOCODE UNTUK DIPERBAIKI
+ALGORITMA Hitung_Total_Belanja
+
+DEKLARASI:
+    totalBelanja : real
+    diskon       : real
+    totalBayar   : real
+    ...
+
+DESKRIPSI:
+    MULAI
+    totalBelanja <- 0
+    BACA jumlahBarang
+
+    SELAMA masih ada barang LAKUKAN
+        BACA namaBarang
+        BACA harga
+        BACA jumlah
+        subtotal <- harga * jumlah
+        totalBelanja <- totalBelanja + subtotal
+        ...
+
+    JIKA totalBelanja >= 50000 MAKA
+        diskon <- totalBelanja * 0.10
+    SELAIN ITU
+        diskon <- 0
+
+    totalSetelahDiskon <- totalBelanja - diskon
+    ...
+    TAMPILKAN totalBayar
+    SELESAI
+
+KASUS BATAS
+- Total Rp49.999: tidak mendapat diskon 10%.
+- Total Rp50.000: mendapat diskon Rp5.000.
+- Total setelah diskon Rp20.000: tidak mendapat potongan mahasiswa.
+- Total setelah diskon Rp20.001 + kartu mahasiswa: mendapat potongan Rp2.000.
+- Tidak memiliki kartu mahasiswa: tidak mendapat potongan tambahan.
+
+KESIMPULAN
+Logika perhitungan diskon sudah benar, tetapi pseudocode masih perlu dilengkapi pada bagian perulangan, validasi, dan keluaran. Ini merupakan kerangka pemeriksaan untuk disempurnakan sendiri sesuai ketentuan ujian mandiri.

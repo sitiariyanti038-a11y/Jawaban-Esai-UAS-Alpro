@@ -1,0 +1,18 @@
+SOAL 4 - REKURSI DAN EFISIENSI
+
+A. Apa yang dihitung
+Kedua fungsi menghitung deret Fibonacci: 0, 1, 1, 2, 3, 5, 8, 13, ...
+Hitung indeks dari 0 untuk menentukan hitungA(7) dan hitungB(7), lalu tulis penjumlahan dua nilai sebelumnya.
+
+B. Base case
+  if (n <= 1) return n;
+Ini menghentikan pengembangan rekursi di kasus dasar. Jika dihapus, pemanggilan tidak mencapai titik berhenti yang benar dan berisiko stack overflow.
+
+C. Efisiensi
+hitungA(n) memanggil hitungA(n-1) dan hitungA(n-2). Nilai submasalah yang sama muncul berkali-kali, misalnya hitungA(3) dihitung lebih dari sekali. Kompleksitas waktu bertumbuh secara eksponensial (batas atas sederhana O(2^n)).
+hitungB(n) mengiterasi dari 2 sampai n sambil menyimpan dua nilai sebelumnya; kompleksitas waktunya O(n).
+
+D. Kegunaan rekursi
+Penelusuran folder dan subfolder cocok untuk rekursi karena strukturnya bertingkat dan pola pemrosesan yang sama berulang pada setiap subfolder.
+
+Gunakan uraian ini untuk menyusun penjelasan bagaimana pemanggilan bertumpuk terjadi.

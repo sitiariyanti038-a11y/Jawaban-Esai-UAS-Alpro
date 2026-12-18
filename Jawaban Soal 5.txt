@@ -1,0 +1,34 @@
+SOAL 5 - MERANCANG PENCATAT KEHADIRAN
+
+A. Rancangan class
+Atribut: nim (String), nama (String), kehadiran (Map<int, bool>).
+Konstruktor menerima ketiga atribut. Method hitungPersentase() menghitung jumlah status hadir dibagi banyaknya pertemuan yang dinilai, dikalikan 100%. Jika pembagi nol, persentase diatur 0 atau dinyatakan belum tersedia.
+
+Kerangka Dart:
+class Mahasiswa {
+  String nim;
+  String nama;
+  Map<int, bool> kehadiran;
+  Mahasiswa(this.nim, this.nama, this.kehadiran);
+}
+
+B. Format berkas
+JSON Lines, satu objek per baris, memudahkan pembaca mengenali field dan memproses baris satu per satu.
+Contoh:
+{"nim":"001","nama":"Sari","kehadiran":{"1":true,"2":true}}
+{"nim":"002","nama":"Budi","kehadiran":{"1":true,"2":false}}
+
+C. Konsep fungsi muat()
+- Buat File mengarah ke berkas kehadiran.
+- Jika berkas tidak ada, kembalikan List<Mahasiswa> kosong.
+- Jika ada, baca setiap baris, decode JSON, periksa tipe dan nilai, buat objek baru.
+- Gunakan try-catch untuk melewati baris rusak tanpa mematikan menu utama.
+Kerangka pengecekan:
+  if (!file.existsSync()) return <Mahasiswa>[];
+
+D. Input tidak valid
+1. NIM kosong: tolak dan minta ulang.
+2. Nomor pertemuan negatif atau nol: tolak dan minta angka positif.
+3. Status kehadiran bukan pilihan yang disediakan: tampilkan pesan dan minta ulang.
+
+Gunakan catatan ini sebagai panduan, dan tulis implementasi final sendiri sesuai instruksi ujian mandiri.

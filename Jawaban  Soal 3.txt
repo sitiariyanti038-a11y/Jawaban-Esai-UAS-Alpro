@@ -1,0 +1,18 @@
+SOAL 3 - STRUKTUR DATA DAN ALGORITMA
+
+A. Pilihan struktur data
+1. Cari buku berdasarkan kode unik: Map berkunci kode, sebab pencarian dilakukan langsung berdasarkan kunci.
+2. Periksa apakah kode sudah terdaftar: Set atau Map karena pemeriksaan keanggotaan sesuai dengan kebutuhan kode unik.
+3. Menampilkan judul berurutan: buat List buku dan urutkan berdasarkan judul.
+
+B. Big-O
+- Map dan Set berbasis hash: kompleksitas rata-rata O(1) untuk pencarian/pemeriksaan kunci.
+- Penelusuran List satu per satu: O(n).
+- O(1) adalah rata-rata, bukan jaminan kasus terburuk.
+
+C. Bubble sort
+- Bubble sort berkompleksitas O(n^2), sehingga kurang sesuai untuk 50.000 buku.
+- Banyak perbandingan tanpa optimasi: n(n-1)/2 = 50.000 x 49.999 / 2 = 1.249.975.000.
+- Lebih sesuai menggunakan pengurutan efisien dengan kompleksitas sekitar O(n log n), misalnya sort bawaan untuk daftar.
+
+Tuliskan alasan pemilihan struktur dan dampak banyaknya data dalam jawaban mandiri.
